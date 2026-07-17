@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Incident Management Companion</title>
+<meta name="description" content="Privacy policy for Incident Management Companion, a volunteer-built field decision-support app. No accounts, no analytics, on-device data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B1E24'/%3E%3Cg stroke='%23F4F5F7' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='38' y1='16' x2='38' y2='84'/%3E%3Cline x1='62' y1='16' x2='62' y2='84'/%3E%3Cline x1='16' y1='38' x2='84' y2='38'/%3E%3Cline x1='16' y1='62' x2='84' y2='62'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7.5' fill='%23C8102E'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1B1E24;
+    --ink-soft: #2A2E36;
+    --red: #C8102E;
+    --canvas: #F6F6F3;
+    --card: #FFFFFF;
+    --border: #E2E1DC;
+    --text: #191B1F;
+    --text-2: #5A5D63;
+    --text-3: #9A9CA1;
+    --safety-bg: #FFF3E0;
+    --safety-border: #E65100;
+    --safety-text: #8C3B00;
+    --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #14161A;
+      --card: #1B1E24;
+      --border: #2E323A;
+      --text: #E8E9EB;
+      --text-2: #A2A6AD;
+      --text-3: #6C7078;
+      --safety-bg: #2E1E08;
+      --safety-border: #B35000;
+      --safety-text: #F0B27A;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--canvas);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  /* ── Header band ─────────────────────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: #F4F5F7;
+    padding: 56px 24px 48px;
+  }
+  .head-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand svg { flex: none; }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(244,245,247,0.85);
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .head-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(244,245,247,0.6);
+  }
+  .head-meta strong { color: rgba(244,245,247,0.9); font-weight: 600; }
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* TL;DR panel */
+  .tldr {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .tldr h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-2);
+    margin-bottom: 14px;
+  }
+  .tldr ul { list-style: none; }
+  .tldr li {
+    padding-left: 26px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .tldr li::before {
+    content: "";
+    position: absolute;
+    left: 4px; top: 0.62em;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* Sections */
+  section { margin-bottom: 44px; }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    padding-top: 8px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 650;
+    margin: 22px 0 8px;
+  }
+  p { margin-bottom: 12px; }
+  p + p { margin-top: 2px; }
+  li { margin-bottom: 6px; }
+  section ul { padding-left: 22px; margin-bottom: 12px; }
+  a { color: var(--red); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--red); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .muted { color: var(--text-2); }
+
+  /* Endpoint table */
+  .endpoints {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 15px;
+    margin: 14px 0 8px;
+    display: block;
+    overflow-x: auto;
+  }
+  .endpoints table { width: 100%; border-collapse: collapse; }
+  .endpoints th {
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    color: var(--text-2);
+    font-weight: 700;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  .endpoints td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    min-width: 130px;
+  }
+  .endpoints tr:last-child td { border-bottom: none; }
+  .endpoints .host { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+
+  /* Callout */
+  .callout {
+    background: var(--safety-bg);
+    border: 1px solid var(--safety-border);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 14px 18px;
+    color: var(--safety-text);
+    font-size: 15.5px;
+    margin: 16px 0;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 24px 48px;
+  }
+  .foot-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 14px;
+    color: var(--text-3);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="22" fill="#14161A"/>
+        <g stroke="#F4F5F7" stroke-width="7" stroke-linecap="round">
+          <line x1="38" y1="16" x2="38" y2="84"/>
+          <line x1="62" y1="16" x2="62" y2="84"/>
+          <line x1="16" y1="38" x2="84" y2="38"/>
+          <line x1="16" y1="62" x2="84" y2="62"/>
+        </g>
+        <circle cx="50" cy="50" r="7.5" fill="#C8102E"/>
+      </svg>
+      <span class="brand-name">INCIDENT MANAGEMENT COMPANION</span>
+    </div>
+    <h1>Privacy Policy</h1>
+    <div class="head-meta">
+      <span>UPDATED <strong>17 JUL 2026</strong></span>
+      <span>VERSION <strong>v0.1</strong></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="muted" style="margin-bottom:32px">
+    Incident Management Companion ("the app") is a volunteer-built field
+    decision-support tool for emergency-services volunteers. It is not
+    affiliated with, endorsed by, or supported by any emergency-services
+    authority. This policy describes how the app handles your information.
+    By installing the app you agree to the terms below; if you do not agree,
+    please uninstall it.
+  </p>
+
+  <div class="tldr">
+    <h2>THE SHORT VERSION</h2>
+    <ul>
+      <li>No account. No login. No analytics. No advertising.</li>
+      <li>Everything you enter — pager messages, briefings, water-point notes — stays on your device.</li>
+      <li>Your GPS coordinates are sent to the Bureau of Meteorology (weather) and OpenStreetMap Nominatim (address lookup) only when those features run and you are online.</li>
+      <li>Crash reports go to Sentry so bugs get fixed. They never contain your incident data.</li>
+      <li>Uninstalling the app deletes everything.</li>
+    </ul>
+  </div>
+
+  <section id="on-device">
+    <h2>What is stored on your device</h2>
+    <p>The app keeps a small SQLite database on your phone containing:</p>
+    <ul>
+      <li>Parsed pager messages and the briefings you build from them.</li>
+      <li>Channel-assignment notes you add to an incident (planned for a future release).</li>
+      <li>Water-point entries — both the seed dataset bundled with the app and any you add yourself.</li>
+      <li>The most recent weather snapshot from the Bureau of Meteorology, cached for offline use.</li>
+      <li>App settings, including your acknowledgement of the on-launch disclaimer.</li>
+    </ul>
+    <p>
+      This data <strong>never leaves your device</strong> as part of normal app
+      use. Uninstalling the app deletes it. There is no cloud sync in this
+      version.
+    </p>
+    <div class="callout">
+      A future version may add optional cloud sync. If so, this policy will be
+      updated and the app will ask you to re-acknowledge the new terms before
+      sync activates.
+    </div>
+  </section>
+
+  <section id="network">
+    <h2>What is sent over the network</h2>
+    <p>The app makes exactly four categories of outbound requests:</p>
+
+    <div class="endpoints">
+      <table>
+        <tr>
+          <th>SERVICE</th>
+          <th>WHEN</th>
+          <th>WHAT IS SENT</th>
+        </tr>
+        <tr>
+          <td>
+            <strong>Bureau of Meteorology</strong><br>
+            <span class="host">api.weather.bom.gov.au</span>
+          </td>
+          <td>Opening the Weather tab; generating a briefing</td>
+          <td>Latitude/longitude rounded to four decimal places (~10&nbsp;m). Falls back to a fixed district-centre location when GPS is unavailable.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>OSM Nominatim</strong><br>
+            <span class="host">nominatim.openstreetmap.org</span>
+          </td>
+          <td>New GPS fix on the Location tab (rate-limited to once per ~50&nbsp;m of movement)</td>
+          <td>Latitude/longitude, to resolve the nearest street address.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>OSM tiles</strong><br>
+            <span class="host">tile.openstreetmap.org</span>
+          </td>
+          <td>Browsing the Map tab</td>
+          <td>Standard tile requests — your IP address and the map area you are viewing, as with any web map.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Sentry</strong><br>
+            <span class="host">sentry.io</span>
+          </td>
+          <td>Only if the app crashes or hits an unhandled error</td>
+          <td>See “Crash reporting” below.</td>
+        </tr>
+      </table>
+    </div>
+
+    <p>
+      There are <strong>no other outbound requests</strong>: no analytics SDK,
+      no advertising SDK, no usage telemetry, no third-party tracking.
+    </p>
+    <p class="muted">
+      BOM is an Australian Government agency
+      (<a href="https://www.bom.gov.au/other/copyright.shtml">terms</a>).
+      OpenStreetMap services are operated by the OpenStreetMap Foundation
+      (<a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">privacy notice</a>).
+    </p>
+  </section>
+
+  <section id="crash">
+    <h2>Crash reporting (Sentry)</h2>
+    <p>
+      If the app crashes, an automatic report is sent to
+      <a href="https://sentry.io">Sentry</a> so the developer can diagnose and
+      fix the problem. Each report includes:
+    </p>
+    <ul>
+      <li>The error message and stack trace</li>
+      <li>The app version, operating system, and device model</li>
+      <li>A pseudo-random installation ID generated on first launch (it does not identify you personally)</li>
+      <li>Breadcrumbs of recent app actions (e.g. “tapped Refresh on the Weather screen”)</li>
+    </ul>
+    <p>
+      Crash reports <strong>do not include</strong> your incident data, GPS
+      coordinates, parsed pager messages, or the contents of the app database.
+      Reports are retained by Sentry for 30 days and then deleted. You can
+      disable crash reporting from <em>Settings&nbsp;→&nbsp;About</em>.
+    </p>
+  </section>
+
+  <section id="permissions">
+    <h2>Permissions</h2>
+    <p>The app requests one device permission:</p>
+    <ul>
+      <li>
+        <strong>Location (while in use only)</strong> — required for the
+        grid-reference display, nearby water points, and location-based
+        weather. The app never requests background location access.
+      </li>
+    </ul>
+    <p>
+      No other permissions — microphone, camera, contacts, files, calendar —
+      are requested.
+    </p>
+  </section>
+
+  <section id="children">
+    <h2>Children's privacy</h2>
+    <p>
+      The app is intended for adult volunteers. It is not directed at children
+      under 13 and does not knowingly collect data from children.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes to this policy</h2>
+    <p>
+      If this policy changes materially, the app will display an updated
+      disclaimer on next launch and ask you to acknowledge the new terms
+      before continuing. The current version of this page is always the
+      authoritative text.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Questions, concerns, or requests about your data:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:s.x.moloney@gmail.com">s.x.moloney@gmail.com</a></li>
+      <li><strong>Discord:</strong> invite available in the app under <em>Settings&nbsp;→&nbsp;Feedback&nbsp;&amp;&nbsp;Support</em></li>
+    </ul>
+    <p class="muted">
+      Because the app stores nothing on a server, there is no account to
+      delete and no data-export request to file — uninstalling the app removes
+      everything.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span>Incident Management Companion — volunteer-built, unaffiliated with any emergency-services authority.</span>
+    <span>Decision-support only. Always follow your service's SOPs and your Incident Controller's instructions.</span>
+  </div>
+</footer>
+
+</body>
+</html>
