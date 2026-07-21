@@ -236,7 +236,7 @@
     </div>
     <h1>Privacy Policy</h1>
     <div class="head-meta">
-      <span>UPDATED <strong>17 JUL 2026</strong></span>
+      <span>UPDATED <strong>21 JUL 2026</strong></span>
       <span>VERSION <strong>v0.1</strong></span>
     </div>
   </div>
@@ -256,10 +256,11 @@
     <h2>THE SHORT VERSION</h2>
     <ul>
       <li>No account. No login. No analytics. No advertising.</li>
-      <li>Everything you enter — pager messages, briefings, water-point notes — stays on your device.</li>
+      <li>Everything you enter — pager messages, briefings, water-point notes — stays on your device, unless you opt into the live dispatch feed below.</li>
       <li>Your GPS coordinates are sent to the Bureau of Meteorology (weather) and OpenStreetMap Nominatim (address lookup) only when those features run and you are online.</li>
+      <li>The optional live dispatch feed (off by default) sends your push token and chosen pager capcodes to a relay server so your brigade's pages can reach you.</li>
       <li>Crash reports go to Sentry so bugs get fixed. They never contain your incident data.</li>
-      <li>Uninstalling the app deletes everything.</li>
+      <li>Uninstalling deletes everything on the device; any live-feed registration is pruned from the relay automatically when its next push fails to deliver.</li>
     </ul>
   </div>
 
@@ -287,7 +288,8 @@
 
   <section id="network">
     <h2>What is sent over the network</h2>
-    <p>The app makes exactly four categories of outbound requests:</p>
+    <p>The app makes exactly five categories of outbound requests — the last
+    only if you switch on the optional live dispatch feed:</p>
 
     <div class="endpoints">
       <table>
@@ -328,6 +330,14 @@
           <td>Only if the app crashes or hits an unhandled error</td>
           <td>See “Crash reporting” below.</td>
         </tr>
+        <tr>
+          <td>
+            <strong>Your relay service</strong><br>
+            <span class="host">operator-run dispatch relay</span>
+          </td>
+          <td>Only when the optional live dispatch feed is enabled</td>
+          <td>Your Expo push token and your capcode subscriptions. See “Live dispatch feed” below.</td>
+        </tr>
       </table>
     </div>
 
@@ -341,6 +351,51 @@
       OpenStreetMap services are operated by the OpenStreetMap Foundation
       (<a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">privacy notice</a>).
     </p>
+  </section>
+
+  <section id="live-feed">
+    <h2>Live dispatch feed (optional — off by default)</h2>
+    <p>
+      The app can deliver push notifications for your brigade's pager messages
+      ("pages"), sourced from a community pager feed. This feature is
+      <strong>off by default</strong> and does nothing until you enable it in
+      Settings.
+    </p>
+    <ul>
+      <li>
+        <strong>What it is:</strong> push notifications for pages addressed to
+        the pager capcodes you choose to follow.
+      </li>
+      <li>
+        <strong>What leaves the device when enabled:</strong> your Expo push
+        token and your chosen capcodes, sent to the relay service at the URL
+        you enter in Settings — typically run by the app's operator or your
+        brigade; whoever operates that relay receives this data. Enabling the
+        feature also requests the device's notification permission.
+      </li>
+      <li>
+        <strong>Where the messages come from:</strong> EAS pager network
+        broadcasts, aggregated by the community-run VicPagers service and
+        forwarded to the relay. The relay pushes matching pages to your device
+        via Expo's push service.
+      </li>
+      <li>
+        <strong>Medical pages</strong> are filtered out by the relay before
+        they are stored or pushed.
+      </li>
+      <li>
+        <strong>Disabling:</strong> turn the feature off in Settings — the app
+        stops using the feed immediately and asks the relay to remove your push
+        token and capcode subscriptions. If the relay is unreachable at that
+        moment (or you uninstall without disabling), the server-side
+        registration is pruned automatically the next time a push to your
+        device fails to deliver.
+      </li>
+    </ul>
+    <div class="callout">
+      When the live dispatch feed is off — the default — the app makes no
+      requests to the relay at all.
+    </div>
   </section>
 
   <section id="crash">
@@ -359,15 +414,20 @@
     <p>
       Crash reports <strong>do not include</strong> your incident data, GPS
       coordinates, parsed pager messages, or the contents of the app database.
-      Reports are retained by Sentry for 30 days and then deleted. You can
-      disable crash reporting from <em>Settings&nbsp;→&nbsp;About</em>.
+      Reports are retained by Sentry for 30 days and then deleted. Crash
+      reporting cannot currently be disabled in-app; builds distributed without
+      a Sentry key contain no crash reporting at all.
     </p>
   </section>
 
   <section id="permissions">
     <h2>Permissions</h2>
-    <p>The app requests one device permission:</p>
+    <p>The app requests these device permissions:</p>
     <ul>
+      <li>
+        <strong>Notifications</strong> — requested only when you enable the
+        optional live dispatch feed, so pushed pages can alert you.
+      </li>
       <li>
         <strong>Location (while in use only)</strong> — required for the
         grid-reference display, nearby water points, and location-based
@@ -403,12 +463,14 @@
     <p>Questions, concerns, or requests about your data:</p>
     <ul>
       <li><strong>Email:</strong> <a href="mailto:s.x.moloney@gmail.com">s.x.moloney@gmail.com</a></li>
-      <li><strong>Discord:</strong> invite available in the app under <em>Settings&nbsp;→&nbsp;Feedback&nbsp;&amp;&nbsp;Support</em></li>
+      <li><strong>Discord:</strong> invite available in the app under <em>Settings&nbsp;→&nbsp;Feedback&nbsp;&amp;&nbsp;Support</em> once the community server launches</li>
     </ul>
     <p class="muted">
-      Because the app stores nothing on a server, there is no account to
-      delete and no data-export request to file — uninstalling the app removes
-      everything.
+      There are no accounts, so there is no account-deletion or data-export
+      request to file. Uninstalling removes everything stored on the device;
+      the only server-side data that can exist is a live-feed registration
+      (push token + capcodes), removed when you disable the feature or pruned
+      automatically after uninstall when a push fails to deliver.
     </p>
   </section>
 </main>
